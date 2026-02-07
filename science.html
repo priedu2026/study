@@ -1,0 +1,2862 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学习加油站·科学小探索</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --accent-color: #e74c3c;
+            --light-color: #f9f9f9;
+            --dark-color: #2c3e50;
+            --border-color: #ddd;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #1a5276);
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* 登录页面样式 */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 70vh;
+        }
+        
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .login-box h2 {
+            color: var(--dark-color);
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #27ae60;
+        }
+        
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 14px;
+            width: auto;
+        }
+        
+        .btn-back {
+            background-color: #95a5a6;
+            color: white;
+        }
+        
+        .btn-back:hover {
+            background-color: #7f8c8d;
+        }
+        
+        /* 主内容区域样式 */
+        .main-content {
+            display: none;
+        }
+        
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .user-info {
+            font-size: 1.1rem;
+            color: var(--dark-color);
+        }
+        
+        .user-info span {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .progress-info {
+            font-size: 1.1rem;
+            color: var(--dark-color);
+            background-color: #f0f7ff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 2px solid var(--primary-color);
+        }
+        
+        .progress-info span {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+        
+        /* 目录样式 */
+        .directory {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .directory h2 {
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .directory h2 i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+        
+        .unit {
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .unit-header {
+            background-color: #f1f8ff;
+            padding: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--dark-color);
+            transition: background-color 0.3s;
+        }
+        
+        .unit-header:hover {
+            background-color: #e3f2fd;
+        }
+        
+        .unit-header i {
+            transition: transform 0.3s;
+        }
+        
+        .unit-header.collapsed i {
+            transform: rotate(-90deg);
+        }
+        
+        .lesson-list {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.3s ease;
+        }
+        
+        .unit.expanded .lesson-list {
+            padding: 15px;
+            max-height: 1000px;
+        }
+        
+        .lesson-item {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            background-color: white;
+            border-radius: 6px;
+            border-left: 4px solid #ddd;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .lesson-item:hover {
+            background-color: #f9f9f9;
+            border-left-color: var(--primary-color);
+        }
+        
+        .lesson-item.active {
+            background-color: #e8f4fc;
+            border-left-color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .lesson-status {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        
+        .lesson-status.completed {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .lesson-status.current {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* 学习区域样式 */
+        .lesson-content {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 30px;
+            display: none;
+        }
+        
+        .lesson-header {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+        
+        .lesson-title-section {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .lesson-header h3 {
+            color: var(--dark-color);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .lesson-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .video-link {
+            display: inline-flex;
+            align-items: center;
+            background-color: #f0f7ff;
+            color: var(--primary-color);
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .video-link:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .video-link i {
+            margin-right: 8px;
+        }
+        
+        /* 题目样式 */
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+            border-left: 4px solid #ddd;
+        }
+        
+        .question.correct {
+            border-left-color: var(--secondary-color);
+            background-color: #f0f9f0;
+        }
+        
+        .question.incorrect {
+            border-left-color: var(--accent-color);
+            background-color: #fef0f0;
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .question-type {
+            font-weight: 600;
+            color: var(--dark-color);
+            background-color: #eee;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .options {
+            list-style-type: none;
+        }
+        
+        .option {
+            margin-bottom: 12px;
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .option:hover {
+            border-color: var(--primary-color);
+            background-color: #f0f7ff;
+        }
+        
+        .option.selected {
+            border-color: var(--primary-color);
+            background-color: #e8f4fc;
+        }
+        
+        .option.correct-option {
+            border-color: var(--secondary-color);
+            background-color: #e8f7e8;
+        }
+        
+        .option.incorrect-option {
+            border-color: var(--accent-color);
+            background-color: #fce8e8;
+        }
+        
+        .option input[type="radio"] {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .option label {
+            cursor: pointer;
+            flex-grow: 1;
+        }
+        
+        .fill-blank {
+            margin-top: 15px;
+        }
+        
+        .fill-blank input {
+            padding: 10px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 16px;
+            width: 100%;
+            max-width: 300px;
+            margin-top: 5px;
+        }
+        
+        .answer-explanation {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            display: none;
+        }
+        
+        .answer-explanation.show {
+            display: block;
+        }
+        
+        .answer-explanation h4 {
+            color: var(--dark-color);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .action-buttons .btn {
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        /* 教师查看界面 */
+        .teacher-container {
+            display: none;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-top: 30px;
+        }
+        
+        .teacher-header {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .teacher-header h3 {
+            color: var(--dark-color);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .students-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .students-table th,
+        .students-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .students-table th {
+            background-color: #f1f8ff;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .students-table tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background-color: #eee;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: var(--secondary-color);
+            border-radius: 5px;
+        }
+        
+        /* 页脚样式 */
+        footer {
+            text-align: center;
+            padding: 25px 0;
+            color: #666;
+            border-top: 1px solid var(--border-color);
+            margin-top: 40px;
+            font-size: 0.95rem;
+        }
+        
+        .footer-info {
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+        
+        /* 隐藏的教师入口 */
+        .teacher-entry {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--dark-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 100;
+        }
+        
+        .password-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .password-box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .login-box {
+                padding: 25px;
+            }
+            
+            .content-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .user-info {
+                margin-bottom: 0;
+            }
+            
+            .lesson-header {
+                flex-direction: column;
+            }
+            
+            .lesson-title-section {
+                min-width: 100%;
+            }
+            
+            .lesson-actions {
+                width: 100%;
+                justify-content: flex-start;
+                margin-top: 15px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .action-buttons .btn {
+                width: 100%;
+            }
+            
+            .lesson-content {
+                padding: 20px;
+            }
+            
+            .students-table {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 隐藏的教师入口 -->
+    <div class="teacher-entry" id="teacherEntry">
+        <i class="fas fa-chalkboard-teacher"></i>
+    </div>
+    
+    <!-- 密码输入模态框 -->
+    <div class="password-modal" id="passwordModal">
+        <div class="password-box">
+            <h3>教师查看</h3>
+            <p>请输入密码查看学生学习情况</p>
+            <div class="form-group">
+                <input type="password" id="teacherPassword" placeholder="请输入密码">
+            </div>
+            <button class="btn" id="submitPassword">确认</button>
+            <button class="btn btn-secondary" id="cancelPassword" style="margin-top: 10px;">取消</button>
+            <p id="passwordError" style="color: var(--accent-color); margin-top: 10px; display: none;">密码错误，请重试</p>
+        </div>
+    </div>
+    
+    <header>
+        <div class="container">
+            <h1>学习加油站·科学小探索</h1>
+            <p>解锁专属任务，一起争当科学小达人！</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <!-- 登录页面 -->
+        <div class="login-container" id="loginPage">
+            <div class="login-box">
+                <h2>学生登录</h2>
+                <div class="form-group">
+                    <label for="className">班级</label>
+                    <input type="text" id="className" placeholder="请输入班级">
+                </div>
+                <div class="form-group">
+                    <label for="studentName">姓名</label>
+                    <input type="text" id="studentName" placeholder="请输入姓名">
+                </div>
+                <div class="form-group">
+                    <label for="studentId">学号</label>
+                    <input type="text" id="studentId" placeholder="请输入学号">
+                </div>
+                <button class="btn" id="loginBtn">开始学习</button>
+                <p style="margin-top: 20px; text-align: center; color: #666; font-size: 14px;">
+                    首次登录需要填写信息，再次登录将自动载入进度
+                </p>
+            </div>
+        </div>
+        
+        <!-- 主内容区域 -->
+        <div class="main-content" id="mainContent">
+            <div class="content-header">
+                <div class="user-info">
+                    欢迎，<span id="displayName">学生</span> | 班级：<span id="displayClass">三年级</span> | 学号：<span id="displayId">001</span>
+                </div>
+                <div class="progress-info" id="progressInfo">
+                    学习进度：<span id="progressText">0/32</span>
+                </div>
+            </div>
+            
+            <!-- 课程目录 -->
+            <div class="directory" id="directoryContainer">
+                <h2><i class="fas fa-book-open"></i> 科学探索目录</h2>
+                <div id="unitList">
+                    <!-- 目录将通过JavaScript动态生成 -->
+                </div>
+            </div>
+            
+            <!-- 学习内容区域 -->
+            <div class="lesson-content" id="lessonContent">
+                <div class="lesson-header">
+                    <div class="lesson-title-section">
+                        <h3 id="lessonTitle">课程标题</h3>
+                        <div class="lesson-actions">
+                            <a href="#" class="video-link" id="videoLink" target="_blank">
+                                <i class="fas fa-play-circle"></i> 观看教学视频
+                            </a>
+                            <button class="btn btn-back btn-small" id="backToDirectoryBtn">
+                                <i class="fas fa-arrow-left"></i> 返回目录
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="questionsContainer">
+                    <!-- 题目将通过JavaScript动态生成 -->
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" id="prevLessonBtn">上一课</button>
+                    <button class="btn" id="submitAnswersBtn">提交答案</button>
+                    <button class="btn" id="nextLessonBtn" style="display: none;">下一课</button>
+                </div>
+            </div>
+            
+            <!-- 教师查看界面 -->
+            <div class="teacher-container" id="teacherContainer">
+                <div class="teacher-header">
+                    <h3><i class="fas fa-chart-bar"></i> 学生学习情况统计</h3>
+                    <p>查看已完成学习的学生的进度情况</p>
+                </div>
+                
+                <table class="students-table">
+                    <thead>
+                        <tr>
+                            <th>姓名</th>
+                            <th>班级</th>
+                            <th>学号</th>
+                            <th>学习进度</th>
+                            <th>最近学习时间</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTableBody">
+                        <!-- 学生数据将通过JavaScript动态生成 -->
+                    </tbody>
+                </table>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn btn-secondary" id="backToMainBtn">返回学习页面</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-info">
+                <p><strong>资料提供：</strong>广州市小学科学司徒敏名师工作室 刘心怡、魏翠娇、陈锦璇、彭华叶、刘定杰、黄丽莎</p>
+                <p><strong>资料审核：</strong>广州市小学科学司徒敏名师工作室 司徒敏</p>
+                <p><strong>网页设计与制作：</strong>严玉娴</p>
+            </div>
+            <p>© 2023 学习加油站·科学小探索 - 小学三年级科学寒假学习平台</p>
+        </div>
+    </footer>
+    
+    <script>
+        // 课程数据 - 完整的32节课
+        const lessons = [
+            // 第一单元《天气》共8课
+            {
+                unit: "第一单元《天气》",
+                title: "第一课《我们关心天气》",
+                video: "https://basic.smartedu.cn/qualityCourse?courseId=ad2a7215-3f4a-ec2f-5644-4f6e7ba89b0e&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "通常，天气状况是短时内的，气候特征是长期的，下列描述天气的是（ ）。",
+                        options: [
+                            "海南夏季炎热",
+                            "浙江省四季分明",
+                            "昆明四季如春",
+                            "广州明天有大雾"
+                        ],
+                        answer: 3,
+                        explanation: "天气是短时间内的气象状况，如雾、雨、雪等；气候是长期的天气特征。选项D描述的是明天的天气现象。"
+                    },
+                    {
+                        type: "single",
+                        text: "在观察天气时，下列操作不正确的是（ ）。",
+                        options: [
+                            "在固定时间、固定地点观察",
+                            "观察时记录当时的感觉，如冷、热",
+                            "只凭记忆，不写记录",
+                            "使用简单的符号记录天气现象"
+                        ],
+                        answer: 2,
+                        explanation: "观察天气需要及时记录，不能只凭记忆，否则容易忘记或记错。"
+                    },
+                    {
+                        type: "single",
+                        text: "下列现象中，最能作为'大气是在运动的'这一结论的证据是（ ）。",
+                        options: [
+                            "长椅上的书包保持静止",
+                            "公园的宣传旗迎风飘动",
+                            "河道里的水流向低处",
+                            "岸边的鹅卵石沉在水底"
+                        ],
+                        answer: 1,
+                        explanation: "旗帜飘动是因为空气流动形成风，风的本质就是大气的运动。"
+                    },
+                    {
+                        type: "fill",
+                        text: "在天气观察记录单上，一般要记录______、______、______。",
+                        answer: ["地点", "日期", "天气现象"],
+                        explanation: "天气观察记录需要包含地点、日期和具体的天气现象。"
+                    }
+                ]
+            },
+            {
+                unit: "第一单元《天气》",
+                title: "第二课《认识气温计》",
+                video: "https://basic.smartedu.cn/qualityCourse?courseId=8ae7e48e-83f9-d063-0183-fe8e137d085b&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "小科在使用气温计测量室外温度。以下是他的操作描述，其中关于读数方法的描述，不正确的一项是（ ）。",
+                        options: [
+                            "读数时，视线保持与气温计液柱的顶端相平齐。",
+                            "从室外取回后，立刻读取液柱所对应的刻度。",
+                            "先确定气温计每一小格代表的温度值，再数出液柱顶端过了多少格。",
+                            "在零刻度线以上，数值越往上越大；在零刻度线以下，数值越往下越小。"
+                        ],
+                        answer: 1,
+                        explanation: "气温计读数应在原位，如悬挂在空气中，稳定后读取，取出后受体温等影响，读数会变化。"
+                    },
+                    {
+                        type: "single",
+                        text: "使用气温计测量室外温度时，下列（ ）操作是正确规范的。",
+                        options: [
+                            "②③④",
+                            "①②③",
+                            "①②④",
+                            "①②③④"
+                        ],
+                        answer: 3,
+                        explanation: "测量室外气温应在空气流通、不受太阳直射、不受地面辐射等影响的环境下进行，同时要等待液柱稳定，方能读数并记录。"
+                    },
+                    {
+                        type: "single",
+                        text: "如图，某温度计从10℃到20℃之间有10个小格，这个温度计的每个小格表示（ ）。",
+                        options: ["1℃", "2℃", "3℃", "4℃"],
+                        answer: 0,
+                        explanation: "10-20℃有10小格，一格代表1℃。"
+                    },
+                    {
+                        type: "fill",
+                        text: "测量气温使用的工具是______。",
+                        answer: ["气温计"],
+                        explanation: "测量气温需要使用的工具是气温计。"
+                    }
+                ]
+            },
+            {
+                unit: "第一单元《天气》",
+                title: "第三课《测量气温》",
+                video: "https://basic.smartedu.cn/syncClassroom/classActivity?activityId=cbddb185-4c8f-efdb-4aaa-43ba85b66d89&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "设计'一天中气温变化'实验时，下列做法合理的是（ ）。",
+                        options: [
+                            "每隔2小时在同一地点测量一次",
+                            "只在早晨和傍晚各测一次",
+                            "在不同地点同时测量",
+                            "只记录最高温和最低温"
+                        ],
+                        answer: 0,
+                        explanation: "要研究一天中气温随时间的变化，需要反映温度在一天中的连续变化趋势，因此应在同一地点按固定时间间隔多次测量。"
+                    },
+                    {
+                        type: "single",
+                        text: "某同学要测量一天的气温，下列读数方法正确的是（ ）。",
+                        options: [
+                            "手握着气温计的液泡测量气温",
+                            "读数时视线和液柱顶端保持齐平",
+                            "液柱高度还在上升时进行读数",
+                            "读数时仰视液柱顶端"
+                        ],
+                        answer: 1,
+                        explanation: "气温计的读数要等液柱稳定时才读数，视线和液柱顶端保持齐平。"
+                    },
+                    {
+                        type: "single",
+                        text: "小科记录了一天的天气数据，那天最高气温出现在（ ）。",
+                        options: ["10时", "12时", "14时", "16时"],
+                        answer: 2,
+                        explanation: "根据表格数据可以发现是14:00温度最高。"
+                    },
+                    {
+                        type: "fill",
+                        text: "气象预报通常以 5-11℃这样的形式预报一天的气温，其中5℃是指一天（24小时）内的______气温，11℃是指______气温。（选填'最高'或'最低'）",
+                        answer: ["最低", "最高"],
+                        explanation: "气象预报中，前面的数值是最低气温，后面的数值是最高气温。"
+                    }
+                ]
+            },
+            {
+                unit: "第一单元《天气》",
+                title: "第四课《测量降水量》",
+                video: "https://basic.smartedu.cn/syncClassroom/classActivity?activityId=c6b012cd-e970-be47-4521-b7a13675b0db&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "气象学中，划分降水等级，如小雨、中雨、大雨，所依据的'一段时间内的降水量'，通常规定为（ ）。",
+                        options: ["12小时", "24小时", "36小时", "48小时"],
+                        answer: 1,
+                        explanation: "在气象学中，通常所说的'降水量'在没有特别注明的情况下，指的是24小时内的累计降水量。"
+                    },
+                    {
+                        type: "single",
+                        text: "下列4个容器中，最合适用来制作雨量器的是（ ）。",
+                        options: ["直筒玻璃杯", "锥形烧杯", "广口瓶", "透明直筒容器"],
+                        answer: 3,
+                        explanation: "透明直筒型的容器适合做雨量器，可以准确测量降水量。"
+                    },
+                    {
+                        type: "single",
+                        text: "小科测得某一天的降水量为20毫米，按照24小时降水量等级标准，这属于（ ）。",
+                        options: ["小雨", "中雨", "大雨", "暴雨"],
+                        answer: 1,
+                        explanation: "降水量20毫米是在10~25毫米的范围，因此属于中雨。"
+                    },
+                    {
+                        type: "fill",
+                        text: "在制作雨量器时，刻度条的零刻度线要与容器______的底面对齐。（选填'内部'或'外部'）",
+                        answer: ["内部"],
+                        explanation: "零刻度线应该与容器内部的底面对齐，才能准确测量降水量。"
+                    }
+                ]
+            },
+            {
+                unit: "第一单元《天气》",
+                title: "第五课《观测风》",
+                video: "https://basic.smartedu.cn/syncClassroom/classActivity?activityId=064e9bb6-e9b6-022d-405e-891909621871&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "右图中的树往东边飘，说明它受（ ）风吹动。",
+                        options: ["东", "南", "西", "北"],
+                        answer: 2,
+                        explanation: "树往东边飘，说明风是从西边吹过来的，因此是西风。"
+                    },
+                    {
+                        type: "single",
+                        text: "气象台借助（ ）观测风向。",
+                        options: ["雨量器", "风向标", "温度计", "风速仪"],
+                        answer: 1,
+                        explanation: "风向标是测量风向的仪器。"
+                    },
+                    {
+                        type: "single",
+                        text: "气象台报告某地风力为'8级风'，根据你的观察经验，此时户外旗帜最可能呈现的状态是（ ）。",
+                        options: [
+                            "旗帜基本不动，偶尔轻微飘动",
+                            "旗帜持续展开并随风飘扬",
+                            "旗帜被强风完全吹平，剧烈抖动",
+                            "无法根据风力等级判断旗帜状态"
+                        ],
+                        answer: 2,
+                        explanation: "8级风是强风，旗帜会被强风完全吹平，剧烈抖动。"
+                    },
+                    {
+                        type: "fill",
+                        text: "为了知道风是从哪个方向吹来的，我们可以使用______、______进行测量。",
+                        answer: ["风向标", "风旗"],
+                        explanation: "风向标和风旗都可以用来测量风向。"
+                    }
+                ]
+            },
+            {
+                unit: "第一单元《天气》",
+                title: "第六课《观察云》",
+                video: "https://basic.smartedu.cn/syncClassroom/classActivity?activityId=3a675775-2f96-9683-180c-36453944d0e2&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "下列哪种云最可能带来降雨？（ ）",
+                        options: [
+                            "像羽毛一样的卷云",
+                            "洁白蓬松的积云",
+                            "成片灰色的层云",
+                            "天空无云"
+                        ],
+                        answer: 2,
+                        explanation: "成片灰色的层云是低云，覆盖天空，常形成连续性小雨或毛毛雨，最可能带来降雨。"
+                    },
+                    {
+                        type: "single",
+                        text: "小明查看天气预报，看到明天对应的天气符号是多云，根据这一信息，他明天外出活动最合理的准备是（ ）。",
+                        options: [
+                            "必须带好雨伞，因为多云就代表会下雨。",
+                            "不需要带雨伞，因为多云代表不会下雨。",
+                            "最好带上一件轻便的外套，因为云多可能会有点凉，并且带把伞更放心。",
+                            "应该戴上墨镜和遮阳帽，因为多云时阳光特别强烈。"
+                        ],
+                        answer: 2,
+                        explanation: "多云天气时，云比较多，气温可能会有点凉，带把伞更放心。"
+                    },
+                    {
+                        type: "single",
+                        text: "'天上钩钩云，地上雨淋淋。'这句气象谚语，提示我们可以通过观察云的（ ）特征来预测天气变化。",
+                        options: [
+                            "云的运动速度",
+                            "云的颜色深浅",
+                            "云的形状和类型",
+                            "云的分布高度"
+                        ],
+                        answer: 2,
+                        explanation: "'钩钩云'是特定的云状（钩卷云），经验上它出现后常会下雨。"
+                    },
+                    {
+                        type: "fill",
+                        text: "判断晴天、多云、阴天的主要方法是：观察______在天空中所占的面积。阳光明媚，只有少量的云记录为______；天空中云比较多，有时可以看到太阳记录为______；云多而密，看不到太阳记录为______。",
+                        answer: ["云量", "晴", "多云", "阴天"],
+                        explanation: "通过观察云量在天空中所占的面积来判断天气。"
+                    }
+                ]
+            },
+            {
+                unit: "第一单元《天气》",
+                title: "第七课《天气预报》",
+                video: "https://basic.smartedu.cn/qualityCourse?courseId=d3cfc5f9-a9d8-8a9b-bd63-2f7fc4bc8f81&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "如果我们想要制作一份科学的天气预报，以下哪一类信息通常不属于必须收集和播报的核心气象要素？（ ）",
+                        options: [
+                            "交通事故发生数量",
+                            "最高气温和最低气温",
+                            "降水概率和降水量级",
+                            "风向和风力等级"
+                        ],
+                        answer: 0,
+                        explanation: "交通事故发生数量不是气象核心要素，属于交通信息。"
+                    },
+                    {
+                        type: "single",
+                        text: "下列不属于收集天气信息的仪器的是（ ）。",
+                        options: ["气象雷达", "手持红外测温枪", "百叶箱", "风速仪"],
+                        answer: 1,
+                        explanation: "手持红外测温枪是测体温的，不是收集天气信息的仪器。"
+                    },
+                    {
+                        type: "single",
+                        text: "当气象部门预测某种灾害性天气即将来临时，会在天气预报中使用特定的符号进行警示，以下符号中（ ）常用于表示台风或热带气旋。",
+                        options: ["①", "②", "③", "④"],
+                        answer: 1,
+                        explanation: "台风的符号是风球的形状。"
+                    },
+                    {
+                        type: "fill",
+                        text: "小南看了一则天气预报：广州1月20日，天气晴，10---21°C，东北风1---3级，昼夜温差较大，请大家做好保暖工作，谨防感冒。通过这则天气预报我们可以获取______、______、______和______这些天气现象。",
+                        answer: ["云量", "气温", "风向", "风速"],
+                        explanation: "从天气预报中可以获得云量、气温、风向和风速等信息。"
+                    }
+                ]
+            },
+            {
+                unit: "第一单元《天气》",
+                title: "第八课《天气的影响》",
+                video: "https://basic.smartedu.cn/qualityCourse?courseId=4f5c71e5-870b-71bb-4c79-f641e62525c4&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "今天晚上的天气预报说：'明天早晨将有大雾，高速封闭，请出行车辆注意安全。'这说明天气与（ ）密切相关。",
+                        options: [
+                            "交通运输",
+                            "农业生产",
+                            "人们的学习",
+                            "动植物的生长"
+                        ],
+                        answer: 0,
+                        explanation: "大雾天气导致封路影响了交通运输。"
+                    },
+                    {
+                        type: "single",
+                        text: "台风对人们生活带来的危害有（ ）。",
+                        options: [
+                            "倾盆大雨，把街道淹没了",
+                            "路边的大树被连根拔起",
+                            "房屋的窗户被狂风吹走",
+                            "以上都有可能"
+                        ],
+                        answer: 3,
+                        explanation: "台风可能会带来强降雨，导致街道淹没；强风能将大树连根拔起，掀起屋顶窗户等。"
+                    },
+                    {
+                        type: "single",
+                        text: "同样的天气，不同的人可能会有不同的看法。例如下雪天，下列说法正确的是（ ）。",
+                        options: [
+                            "下雪天对所有人来说都是坏天气",
+                            "下雪天对农民伯伯来说可能是好事，因为可以保温和冻死害虫",
+                            "下雪天对学生来说是好事，因为可以上学路上更方便",
+                            "下雪天对环卫工人来说是好事，因为工作更轻松"
+                        ],
+                        answer: 1,
+                        explanation: "对农民来说，适度的雪可保温、减少病虫害，有一定好处。"
+                    },
+                    {
+                        type: "fill",
+                        text: "适量的雨水有利于农作物______，但连日大雨会使庄稼______，久不降雨则会造成______。（选填'受淹'或'干旱'或'生长'）",
+                        answer: ["生长", "受淹", "干旱"],
+                        explanation: "适量的雨水有利于农作物生长，但连日大雨会使庄稼受淹，久不降雨则会造成干旱。"
+                    }
+                ]
+            },
+            // 第二单元《水》共8课
+            {
+                unit: "第二单元《水》",
+                title: "第一课《水去哪儿了》",
+                video: "https://basic.smartedu.cn/syncClassroom/classActivity?activityId=abfd1a9b-ca71-e08b-48ee-ae158b0d5ab5&library_id=c2902adb-60f3-465f-a2dd-010be9eed835&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "在'观察水到哪里去了'的实验中，不需要的材料是（ ）。",
+                        options: [
+                            "温度计",
+                            "保鲜膜",
+                            "水杯",
+                            "记号笔"
+                        ],
+                        answer: 0,
+                        explanation: "观察水到哪里去了，不需要温度计测量温度。"
+                    },
+                    {
+                        type: "single",
+                        text: "在'观察水到哪里去了'对比实验中，两杯等量的水分别装入开口杯和封口杯，放在通风向阳处。一天后，可以观察到的现象是（ ）。",
+                        options: [
+                            "封口杯外壁出现水珠",
+                            "封口杯中的水量增多",
+                            "开口杯中的水量减少",
+                            "开口杯外壁出现水珠"
+                        ],
+                        answer: 2,
+                        explanation: "开口杯的水蒸发到空气中，水量减少。"
+                    },
+                    {
+                        type: "single",
+                        text: "在实验中，制定的下列实验方案中不正确的是（ ）。",
+                        options: [
+                            "两个完全相同的透明杯子",
+                            "两个杯子里放一样多的水",
+                            "两个杯子的观察时间一样长",
+                            "只在开口杯上画水位线做记号"
+                        ],
+                        answer: 3,
+                        explanation: "在两个杯子上都要在相同位置画上水位线做记号。"
+                    },
+                    {
+                        type: "fill",
+                        text: "在实验中，观察一段时间后，发现开口杯的水面下降，生活中类似的现象有______。",
+                        answer: ["黑板上的水迹消失了", "地上的水干了", "衣服晒干了"],
+                        explanation: "生活中类似的现象有黑板上的水迹消失、地上的水干了、衣服晒干了等。"
+                    }
+                ]
+            },
+            {
+                unit: "第二单元《水》",
+                title: "第二课《水珠从哪里来》",
+                video: "https://basic.smartedu.cn/eStudio/6d8e2190-d99e-45f7-bd3a-70c20808d08f?module=resource&contentId=206b46a0-685b-43f7-a89d-4beeb23306fd",
+                questions: [
+                    {
+                        type: "single",
+                        text: "在实验中，两个装有冷水的瓶子，一个盖盖子，一个不盖，是为了（ ）。",
+                        options: [
+                            "让杯子更干净",
+                            "对比观察水珠是否从瓶子内出来形成的",
+                            "防止杯子破裂",
+                            "让水珠更容易看到"
+                        ],
+                        answer: 1,
+                        explanation: "两个装有冷水的瓶子，一个盖盖子，一个不盖，目的是对比观察水珠是否从瓶子内出来形成的。"
+                    },
+                    {
+                        type: "single",
+                        text: "实验中，杯子外壁最容易出现水珠的是（ ）。",
+                        options: [
+                            "常温杯子",
+                            "冷冻后擦干的杯子",
+                            "加入热水的杯子",
+                            "加入色素的杯子"
+                        ],
+                        answer: 1,
+                        explanation: "冷冻后的杯子温度远低于室温，空气中的水蒸气遇冷时，凝结成小水珠的速度更快、数量更多。"
+                    },
+                    {
+                        type: "single",
+                        text: "在'杯子外壁水珠'实验中，瓶子里的冰水混合物是有颜色的，观察到外壁水珠没有颜色，这个现象可以证明（ ）。",
+                        options: [
+                            "色素不能溶解在冰水里",
+                            "外壁水珠不是从杯内渗出来的",
+                            "有颜色的冰水会影响水的蒸发",
+                            "外壁水珠是由有颜色的冰水变来的"
+                        ],
+                        answer: 1,
+                        explanation: "瓶内冰水有颜色，若水珠是杯内渗出的会有颜色，实际水珠无色，证明其来自空气。"
+                    },
+                    {
+                        type: "fill",
+                        text: "冬天向窗户吹气，人吹出的水蒸气遇上______的窗户玻璃凝结成______。（选填'热的'或'冷的'，'小水珠'或'小冰晶'）",
+                        answer: ["冷的", "小水珠"],
+                        explanation: "冬天向窗户吹气，人吹出的水蒸气遇上冷的窗户玻璃凝结成小水珠。"
+                    }
+                ]
+            },
+            {
+                unit: "第二单元《水》",
+                title: "第三课《水沸腾了》",
+                video: "https://basic.smartedu.cn/syncClassroom/classActivity?activityId=50d95471-0732-a940-b000-13ddbb1a5453&chapterId=6c6ec4fa-a287-3483-9456-4d293288fdec&teachingmaterialId=8ae7e58b-6e16-b80f-016e-c17d2fa7020f&fromPrepare=0&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "水的加热实验中不需要使用到的材料是（ ）。",
+                        options: ["酒精灯", "温度计", "烧杯", "色素"],
+                        answer: 3,
+                        explanation: "酒精灯进行加热，温度计测量水温的变化，烧杯装水加热，无需色素。"
+                    },
+                    {
+                        type: "single",
+                        text: "水沸腾时，我们不能观察到现象是（ ）。",
+                        options: [
+                            "有白气产生",
+                            "有大量气泡",
+                            "温度计显示100℃",
+                            "水面不翻滚"
+                        ],
+                        answer: 3,
+                        explanation: "水沸腾时会产生大量气泡，在水面翻滚破裂后产生白气，温度显示100摄氏度。"
+                    },
+                    {
+                        type: "single",
+                        text: "在实验室中给常温水加热时，下列做法中正确的是（ ）。",
+                        options: [
+                            "加热时，用手扶着烧杯，感觉温度变化",
+                            "看到水快沸腾了，凑近观察冒出的气泡",
+                            "加热结束后，用嘴吹灭酒精灯",
+                            "加热时，用酒精灯的外焰对准烧杯底部中央"
+                        ],
+                        answer: 3,
+                        explanation: "使用外焰加热是最正确的方法。"
+                    },
+                    {
+                        type: "fill",
+                        text: "在观察水的加热实验时，我们需要关注的是______、______的现象以及温度的变化。",
+                        answer: ["水中", "水面"],
+                        explanation: "在观察水的加热实验时，我们需要关注的是水中、水面的现象以及温度的变化。"
+                    }
+                ]
+            },
+            {
+                unit: "第二单元《水》",
+                title: "第四课《水结冰了》",
+                video: "https://basic.smartedu.cn/syncClassroom/classActivity?activityId=043ed8f1-82e5-b1dc-45c0-cb6e2203b957&chapterId=a26ffa4f-347c-3ac8-9ade-c45cdbf5fe84&teachingmaterialId=8ae7e58b-6e16-b80f-016e-c17d2fa7020f&fromPrepare=0&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "探究水结冰的实验中，往碎冰里加盐的主要目的是（ ）。",
+                        options: [
+                            "让碎冰变得更坚固",
+                            "降低碎冰周围的温度，加快水结冰",
+                            "让冰的颜色更好看",
+                            "增加冰的融化速度"
+                        ],
+                        answer: 1,
+                        explanation: "碎冰加盐可以降低冰的熔点，让碎冰周围温度降到0℃以下，从而加快试管内水的结冰速度。"
+                    },
+                    {
+                        type: "single",
+                        text: "水结冰实验中，为了对比体积的变化，我们应该（ ）。",
+                        options: [
+                            "开始实验前在水面画上标记",
+                            "实验1分钟后在水面位置画上标记",
+                            "在冰面位置画上标记",
+                            "都不需要画标记"
+                        ],
+                        answer: 0,
+                        explanation: "实验前在水面做标记，结冰后进行对比冰面的位置即可。"
+                    },
+                    {
+                        type: "single",
+                        text: "探究水结冰的实验中，我们需要使用温度计来测量，目的是为了测量（ ）。",
+                        options: [
+                            "水结冰时的温度",
+                            "冰盐水的温度",
+                            "常温水的温度",
+                            "冰的温度"
+                        ],
+                        answer: 0,
+                        explanation: "目的是测量水结冰时的温度是多少。"
+                    },
+                    {
+                        type: "fill",
+                        text: "夏天，想喝有冰块的冰饮，我们应该把水______，就可以获得一杯冰饮。",
+                        answer: ["放进冰箱进行冷冻结冰"],
+                        explanation: "夏天，想喝有冰块的冰饮，我们应该把水放进冰箱进行冷冻结冰。"
+                    }
+                ]
+            },
+            {
+                unit: "第二单元《水》",
+                title: "第五课《冰熔化了》",
+                video: "https://basic.smartedu.cn/syncClassroom/classActivity?activityId=bdaf1127-45f0-be2a-a9bd-29ea74ba2fb2&chapterId=80b2a3c3-adca-3885-98fc-7f355ad24453&teachingmaterialId=8ae7e58b-6e16-b80f-016e-c17d2fa7020f&fromPrepare=0&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "观察冰块熔化实验，我们需要观察的现象不包括（ ）。",
+                        options: [
+                            "冰的大小",
+                            "冰的温度",
+                            "冰熔化时周围是否有水",
+                            "冰块的软硬"
+                        ],
+                        answer: 3,
+                        explanation: "冰块的软硬不用观察。"
+                    },
+                    {
+                        type: "single",
+                        text: "观察试管中冰发生的变化实验中，我们需要的材料不包括（ ）。",
+                        options: [
+                            "结冰的试管",
+                            "橡皮筋",
+                            "热水",
+                            "食盐"
+                        ],
+                        answer: 3,
+                        explanation: "冰熔化实验不需要食盐。"
+                    },
+                    {
+                        type: "single",
+                        text: "在观察冰熔化实验中，下列做法正确的是（ ）。",
+                        options: [
+                            "根据自己的猜测记录推测实验结果",
+                            "为了快点结束实验，不停翻动冰块",
+                            "观察一分钟，冰没有变化，直接记录'实验无变化'",
+                            "如实记录实验现象和实验数据"
+                        ],
+                        answer: 3,
+                        explanation: "如实记录实验现象和实验数据是正确的科学态度。"
+                    },
+                    {
+                        type: "fill",
+                        text: "在进行冰熔化实验中，我们经历了科学探究的过程。科学探究的一般过程包括：提出问题 → 作出假设 → ______ → 分析现象 → ______。",
+                        answer: ["开展实验", "得出结论"],
+                        explanation: "科学探究的一般过程包括：提出问题 → 作出假设 → 开展实验 → 分析现象 → 得出结论。"
+                    }
+                ]
+            },
+            {
+                unit: "第二单元《水》",
+                title: "第六课《水能溶解多少物质》",
+                video: "https://basic.smartedu.cn/syncClassroom/classActivity?activityId=ad0e483e-a4d5-4903-e206-e3c97b72f5f6&chapterId=44c1585d-206c-34de-9e8d-b93b5c5c0a13&teachingmaterialId=8ae7e58b-6e16-b80f-016e-c17d2fa7020f&fromPrepare=0&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "实验中把食盐或小苏打'一份一份'地加入水中是为了（ ）。",
+                        options: [
+                            "加快溶解速度",
+                            "观察每份是否完全溶解",
+                            "节省材料",
+                            "让水更清澈"
+                        ],
+                        answer: 1,
+                        explanation: "实验中'一份一份'加入食盐或小苏打，需等前一份完全溶解后再加入下一份，从而确定一定体积的水最多能溶解该物质的量。"
+                    },
+                    {
+                        type: "single",
+                        text: "做食盐溶解能力的实验中，判断水不能再溶解食盐的方法是（ ）。",
+                        options: [
+                            "充分搅拌，在烧杯底部出现不溶解的食盐",
+                            "加入食盐，搅拌后食盐颗粒慢慢变少",
+                            "加入多份食盐，不搅拌烧杯底部有颗粒",
+                            "凭感觉判断"
+                        ],
+                        answer: 0,
+                        explanation: "充分搅拌，烧杯底部仍有食盐，说明已经溶解不了了。"
+                    },
+                    {
+                        type: "single",
+                        text: "比较食盐和小苏打在水中的溶解能力，下列实验条件不需要保持相同的是（ ）。",
+                        options: ["水量", "水温", "同时开始", "一份食盐和小苏打的重量一样"],
+                        answer: 2,
+                        explanation: "只需保证水的体积、温度、物质颗粒大小等条件相同，不用同时开始。"
+                    },
+                    {
+                        type: "fill",
+                        text: "比较食盐和小苏打在水中的溶解能力的实验中，我们发现50毫升水中，食盐溶解了9勺，小苏打溶解了3勺，从数据中，你能得出的实验结果是______。",
+                        answer: ["食盐的溶解能力比小苏打强"],
+                        explanation: "食盐的溶解能力比小苏打强。"
+                    }
+                ]
+            },
+            {
+                unit: "第二单元《水》",
+                title: "第七课《加快溶解》",
+                video: "https://basic.smartedu.cn/syncClassroom/classActivity?activityId=9d1b484f-e868-7aab-9992-3bf6e0832d65&chapterId=6c797487-b772-3273-9654-515740d3d56b&teachingmaterialId=8ae7e58b-6e16-b80f-016e-c17d2fa7020f&fromPrepare=0&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "探究搅拌对溶解快慢的影响，实验中需要改变的条件是（ ）。",
+                        options: ["水的体积", "水的温度", "食盐的质量", "是否搅拌"],
+                        answer: 3,
+                        explanation: "探究搅拌对溶解快慢的影响时，只能改变一个条件即一个搅拌、一个不搅拌。"
+                    },
+                    {
+                        type: "single",
+                        text: "下列方法中，不能加快食盐在水中溶解的是（ ）。",
+                        options: [
+                            "更换温度高的水",
+                            "更换温度低的水",
+                            "将食盐研磨成粉末",
+                            "搅拌"
+                        ],
+                        answer: 1,
+                        explanation: "更换温度高的水、搅拌、将食盐研磨成粉末，分别通过提高温度、加快分子运动、增大接触面积的方式加快溶解；更换温度低的水不能加快食盐溶解。"
+                    },
+                    {
+                        type: "single",
+                        text: "实验中，如果一杯水搅拌，一杯水不搅拌，结果是（ ）。",
+                        options: [
+                            "搅拌的一杯溶解更快",
+                            "不搅拌的一杯溶解更快",
+                            "两杯一样快",
+                            "无法判断"
+                        ],
+                        answer: 0,
+                        explanation: "搅拌能加快水和食盐的分子运动，使食盐颗粒与水的接触更充分，从而加快食盐的溶解速度。"
+                    },
+                    {
+                        type: "fill",
+                        text: "做温度是否影响溶解快慢的实验中，一杯加冷水，一杯加______，其他条件要保持______。",
+                        answer: ["热水", "相同/一样"],
+                        explanation: "做温度是否影响溶解快慢的实验中，一杯加冷水，一杯加热水，其他条件要保持相同。"
+                    }
+                ]
+            },
+            {
+                unit: "第二单元《水》",
+                title: "第八课《用水分离》",
+                video: "https://basic.smartedu.cn/syncClassroom/classActivity?activityId=f4dfaf00-4e1f-913b-6ee1-9af07ac22142&chapterId=ff4c2e37-488a-3d38-9069-8123ed2c0fb3&teachingmaterialId=8ae7e58b-6e16-b80f-016e-c17d2fa7020f&fromPrepare=0&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "在'分离沙子和食盐'的实验中，第一步'溶解'的目的是（ ）。",
+                        options: [
+                            "让沙子变得更干净",
+                            "让食盐溶解在水中",
+                            "让水变得更咸",
+                            "让沙子沉淀"
+                        ],
+                        answer: 1,
+                        explanation: "溶解的核心目的是利用食盐能溶于水、沙子不溶于水的性质，让食盐充分溶解在水中，为后续过滤分离沙子做准备。"
+                    },
+                    {
+                        type: "single",
+                        text: "分离沙子和食盐的第二步是过滤，过滤时不需要用到的材料是（ ）。",
+                        options: ["漏斗", "滤纸", "玻璃棒", "酒精灯"],
+                        answer: 3,
+                        explanation: "过滤操作需要用到漏斗、滤纸、玻璃棒，酒精灯是后续蒸发步骤需要用到的材料。"
+                    },
+                    {
+                        type: "single",
+                        text: "过滤后的食盐溶液，要得到食盐固体，需要进行的操作是（ ）。",
+                        options: ["静置沉淀", "再次过滤", "加热蒸发", "降温冷却"],
+                        answer: 2,
+                        explanation: "加热食盐溶液，能让水分蒸发，从而得到食盐固体。"
+                    },
+                    {
+                        type: "fill",
+                        text: "分离沙子和食盐的过程中，利用了食盐能______于水，而沙子______于水的性质（选填'溶解'或'不溶解'），再通过加热将水分蒸发掉。",
+                        answer: ["溶解", "不溶解"],
+                        explanation: "分离沙子和食盐的过程中，利用了食盐能溶解于水，而沙子不溶解于水的性质。"
+                    }
+                ]
+            },
+            // 第三单元《物体的运动》共8课
+            {
+                unit: "第三单元《物体的运动》",
+                title: "第一课《运动和位置》",
+                video: "https://basic.smartedu.cn/qualityCourse?courseId=2c8cea1c-2601-c2ec-43cf-efe45fe075d5&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "判断视频中楚国人的剑是运动还是静止的，我们把（ ）看做静止。",
+                        options: ["天空", "大地", "行驶的汽车", "飘动的云朵"],
+                        answer: 1,
+                        explanation: "我们一般把大地看做是静止的。"
+                    },
+                    {
+                        type: "single",
+                        text: "要向同学准确描述教室中讲台的位置，下列说法最恰当的是（ ）。",
+                        options: [
+                            "讲台在教室东边",
+                            "讲台离教室门5米",
+                            "讲台在教室东边，离教室门5米",
+                            "讲台很大"
+                        ],
+                        answer: 2,
+                        explanation: "描述物体的位置需要同时包含方向和距离，缺一不可。'东边'是方向，'5米'是距离，两个结合在一起描述了讲台在教室的具体位置。"
+                    },
+                    {
+                        type: "single",
+                        text: "下列哪种工具不能帮助我们测定物体的位置？（ ）",
+                        options: ["指南针", "测距仪", "放大镜", "卷尺"],
+                        answer: 2,
+                        explanation: "指南针可以帮助我们确定物体的方向，测距仪和卷尺可以帮助我们测量距离。"
+                    },
+                    {
+                        type: "fill",
+                        text: "要准确描述'黑板在教室里的位置'，需要三个步骤：①先选一个参照物；②再描述黑板在教室______；③最后用软尺测量______。",
+                        answer: ["方向", "距离"],
+                        explanation: "描述位置需要方向和距离两个要素。"
+                    }
+                ]
+            },
+            {
+                unit: "第三单元《物体的运动》",
+                title: "第二课《各种各样的运动》",
+                video: "https://basic.smartedu.cn/syncClassroom/classActivity?activityId=9d1db361-4fdd-dfd2-a065-307b0393cf7f&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "小科在做'观察物体运动'实验时，将两个标记点分别贴在小车的轮子和车门。当小车向前运动时，他观察到的这两个标记点的运动轨迹（ ）。",
+                        options: [
+                            "都是平动",
+                            "都是滚动",
+                            "分别是滚动和平动",
+                            "先是平动后是滚动"
+                        ],
+                        answer: 2,
+                        explanation: "小车轮子的运动方式是滚动，小车车门固定在车身上，随车身做近似直线的平动。"
+                    },
+                    {
+                        type: "single",
+                        text: "以下物体的运动轨迹可以用'上下运动'来表示的是（ ）。",
+                        options: ["拍篮球", "跳远", "转陀螺", "坐跷跷板"],
+                        answer: 0,
+                        explanation: "拍篮球，篮球是随着手的控制上下跳动。"
+                    },
+                    {
+                        type: "single",
+                        text: "下列物体的运动形式与荡秋千最接近的是（ ）。",
+                        options: [
+                            "旋转的陀螺",
+                            "直线行驶的汽车",
+                            "摆动的钟摆",
+                            "转动的风车"
+                        ],
+                        answer: 2,
+                        explanation: "秋千的运动方式是左右来回摆动，和钟摆的运动方式一致。"
+                    },
+                    {
+                        type: "fill",
+                        text: "实验时，在物体上贴颜色醒目的小圆点，目的是为了更好地观察物体的______。小圆点贴在物体的不同位置，它的运动形式______（选填'一定相同'或'可能不同'）。",
+                        answer: ["运动形式", "可能不同"],
+                        explanation: "贴小圆点是为了更好地观察物体的运动形式，小圆点贴在物体的不同位置，它的运动形式可能不同。"
+                    }
+                ]
+            },
+            {
+                unit: "第三单元《物体的运动》",
+                title: "第三课《直线运动和曲线运动》",
+                video: "https://basic.smartedu.cn/syncClassroom/classActivity?activityId=db886aa0-f586-9390-0c1a-5f1c82f8ae11&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "过山车沿轨道做曲线运动，下列物体的运动方式与'过山车'相同的是（ ）。",
+                        options: [
+                            "平直轨道上行驶的高铁",
+                            "弯曲滑梯中滑下的小朋友",
+                            "跷跷板上的小朋友",
+                            "垂直升降的电梯"
+                        ],
+                        answer: 1,
+                        explanation: "过山车做曲线运动，弯曲滑梯中滑下的小朋友做曲线运动，平直轨道上行驶的高铁、跷跷板上的小朋友、垂直升降的电梯都在做直线运动。"
+                    },
+                    {
+                        type: "single",
+                        text: "做击球实验时，不使用直线轨道直接在桌面击球很难击中目标，主要原因是（ ）。",
+                        options: [
+                            "球的运动路线一定是直线，方向难控制",
+                            "球的重量太轻，容易偏离方向",
+                            "桌面太滑了，小球停不下来",
+                            "球容易发生滚动偏转，轨迹不易保持直线"
+                        ],
+                        answer: 3,
+                        explanation: "没有直线轨道时，在桌面直接击球，球运动路线会呈现曲线，导致难以精准控制击球方向、击中目标。"
+                    },
+                    {
+                        type: "single",
+                        text: "用手将小球沿桌面推出，小球离开桌面后的运动路线最可能是（ ）。",
+                        options: ["直线", "曲线", "先曲线后直线", "先直线后曲线"],
+                        answer: 1,
+                        explanation: "小球离开桌面后的运动路线意思是从离开桌面那一刻开始，到落地前的路线，因此整个过程都是曲线。"
+                    },
+                    {
+                        type: "fill",
+                        text: "为了桌面上的蓝色小球更好地击中红色小球，可以将利用______来帮助我们进行击球，提高击中小球的几率。",
+                        answer: ["直线轨道"],
+                        explanation: "可以利用直线轨道来帮助我们进行击球，提高击中小球的几率。"
+                    }
+                ]
+            },
+            {
+                unit: "第三单元《物体的运动》",
+                title: "第四课《相同距离比快慢》",
+                video: "https://basic.smartedu.cn/qualityCourse?courseId=57ad4181-1ddd-f8a7-f529-7225da18f3fd&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "在'相同距离比快慢'的实验中，小科想比较红球和蓝球谁运动得更快。为了保证实验公平，下列做法中，需要保持相同的是（ ）。",
+                        options: [
+                            "两个小球的重量",
+                            "两条一样长的轨道",
+                            "两个小球的运动的时间",
+                            "实验时周围的温度"
+                        ],
+                        answer: 1,
+                        explanation: "轨道一样长即保证了运动的距离相同，相同距离比较时间或看谁前到达终点才有意义。"
+                    },
+                    {
+                        type: "single",
+                        text: "在测量小车从跑道起点到终点所用时间的实验中，下列操作步骤中，最合理的是（ ）。",
+                        options: [
+                            "小球一开始运动就按下秒表，小车停下后再按停秒表",
+                            "听到'开始'口令后按下秒表，看到小球到达终点线就按停秒表",
+                            "小球出发前按下秒表，小球停下后过一会儿再按停秒表",
+                            "小球到达终点时按下秒表，然后看它用了多久"
+                        ],
+                        answer: 1,
+                        explanation: "口令开始按，到达终点再按，准确地测量了小球从起点运动到终点相同距离所花费的时间。"
+                    },
+                    {
+                        type: "single",
+                        text: "下表是'相同距离比快慢'的实验记录，由表中数据可得（ ）。",
+                        options: [
+                            "红球比蓝球重，因此红球比蓝球运动得快",
+                            "红球比蓝球重，因此红球比蓝球运动得慢",
+                            "蓝球比红球用时短，因此蓝球比红球运动得快",
+                            "蓝球比红球用时短，因此蓝球比红球运动得慢"
+                        ],
+                        answer: 2,
+                        explanation: "相同距离比时间，时间越短运动越快，蓝球用时比红球短，因此蓝球运动得快。"
+                    },
+                    {
+                        type: "fill",
+                        text: "在相同距离比较小球运动快慢的实验中，需要使用______（选填'秒表'或'软尺'）测量小球运动的时间。",
+                        answer: ["秒表"],
+                        explanation: "在相同距离比较小球运动快慢的实验中，需要使用秒表测量小球运动的时间。"
+                    }
+                ]
+            },
+            {
+                unit: "第三单元《物体的运动》",
+                title: "第五课《相同时间比快慢》",
+                video: "https://basic.smartedu.cn/syncClassroom/classActivity?activityId=ad491139-7b44-20fb-0252-70033091940e&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "老师让两位同学比赛，看谁在10秒内走的距离更远。要保证比赛公平，下列哪一项是最必须做到的？（ ）",
+                        options: [
+                            "两位同学的步子大小必须一样",
+                            "两人必须走一模一样的路线",
+                            "必须同时开始计时并同时喊停",
+                            "两位同学必须从同一条起点线出发"
+                        ],
+                        answer: 2,
+                        explanation: "相同时间比快慢最核心的实验控制条件：必须严格保证运动时间完全相同。"
+                    },
+                    {
+                        type: "single",
+                        text: "在'比较两位同学10秒内谁走得更远'的实验中，下列操作步骤正确的是哪一组？（ ）",
+                        options: [
+                            "① → ② → ③ → ④",
+                            "② → ① → ③ → ④",
+                            "④ → ① → ② → ③",
+                            "① → ③ → ② → ④"
+                        ],
+                        answer: 3,
+                        explanation: "步骤：先确定起点①，然后同时开始计时和运动③，时间到同时停止②，最后测量比较距离④。"
+                    },
+                    {
+                        type: "single",
+                        text: "小科和小军在'相同时间比快慢'的比赛中，同时出发走10秒。结果小科走了15米，小军走了12米。这个数据说明（ ）。",
+                        options: [
+                            "小科的速度比小军慢",
+                            "小军用的时间比小科长",
+                            "在相同10秒内，小科走的距离更远，所以他运动得更快",
+                            "因为小科距离远，所以他用的时间肯定也多"
+                        ],
+                        answer: 2,
+                        explanation: "相同时间比快慢，距离越远则运动越快。"
+                    },
+                    {
+                        type: "fill",
+                        text: "在'相同时间比快慢'的实验中，我们发现：在相同的10秒钟内，走得距离更远的同学，运动得更快。这里我们比较快慢的方法是：保持______相同（选填'时间'或'距离'），比较______的长短（选填'时间'或'距离'）。",
+                        answer: ["时间", "距离"],
+                        explanation: "保持时间相同，比较距离的长短。"
+                    }
+                ]
+            },
+            {
+                unit: "第三单元《物体的运动》",
+                title: "第六课《运动和能量》",
+                video: "https://basic.smartedu.cn/qualityCourse?courseId=88b408f6-0072-3819-14b6-6104513c047d&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "在探究'坡度对小球撞击木块效果'的实验中，为了保证实验公平，每次实验必须保持相同的条件是（ ）。",
+                        options: [
+                            "斜面的坡度大小",
+                            "小球在斜面上的起始位置",
+                            "木块被撞击后滑出的距离",
+                            "以上条件均需保持相同"
+                        ],
+                        answer: 1,
+                        explanation: "小球必须从斜面上相同的高度/位置释放，才能确保撞击木块时速度的不同仅仅是由坡度改变引起的。"
+                    },
+                    {
+                        type: "single",
+                        text: "在这个实验中，我们如何知道小球撞击木块时能量的大小？（ ）",
+                        options: [
+                            "听小球撞击木块时声音的响亮程度",
+                            "测量小球从释放到撞击木块所用的时间",
+                            "观察并测量木块被撞后滑行的距离",
+                            "用手感受木块被撞时的震动"
+                        ],
+                        answer: 2,
+                        explanation: "木块被撞后滑行得越远，说明小球撞击时传递给它的能量越大。"
+                    },
+                    {
+                        type: "single",
+                        text: "小明小球撞击木块的实验，实验结果如下表，根据数据，可以得出的结论是（ ）。",
+                        options: [
+                            "坡度大小与木块滑行距离没有关系",
+                            "坡度越大，小球撞击木块的能量越小",
+                            "坡度越大，小球撞击木块的能量越大",
+                            "小球的能量与坡度无关，每次实验都不同"
+                        ],
+                        answer: 2,
+                        explanation: "坡度增加 → 小球滚下速度更快 → 撞击能量更大 → 木块滑行更远。"
+                    },
+                    {
+                        type: "fill",
+                        text: "在'小球撞击木块'实验中，为了得到准确的结论，每次实验都应让小球从斜面上的______位置开始滚下。（选填'同一'或'不同'）",
+                        answer: ["同一"],
+                        explanation: "在'小球撞击木块'实验中，为了得到准确的结论，每次实验都应让小球从斜面上的同一位置开始滚下。"
+                    }
+                ]
+            },
+            {
+                unit: "第三单元《物体的运动》",
+                title: "第七课《设计和制作'过山车'》",
+                video: "https://basic.smartedu.cn/syncClassroom/classActivity?activityId=5e5bc514-9e90-75d9-bba6-3e232c61dc1f&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "小军明确了过山车模型的制作要求后，他首先要（ ）。",
+                        options: [
+                            "绘制设计图",
+                            "准备制作材料",
+                            "动手制作",
+                            "测试轨道"
+                        ],
+                        answer: 0,
+                        explanation: "工程设计过程强调先规划再实施，以提高效率和减少不正确。在制作'过山车'时，应先设计轨道布局、材料使用等细节，再动手制作，确保结构合理。"
+                    },
+                    {
+                        type: "single",
+                        text: "绘制'过山车'设计图时，轨道交叉重叠部分的正确画法是（ ）。",
+                        options: [
+                            "全部用实线",
+                            "全部用虚线",
+                            "上方轨道用实线，下方轨道用虚线",
+                            "虚实结合随便使用"
+                        ],
+                        answer: 2,
+                        explanation: "绘图时表示物体重叠部分，通常用实线描绘上方的物体，虚线描绘下方的物体，以清晰显示位置关系。"
+                    },
+                    {
+                        type: "single",
+                        text: "搭建'过山车'时，最合理的拼搭顺序是（ ）。",
+                        options: [
+                            "从低到高拼搭",
+                            "从高到低拼搭",
+                            "从中间向两边拼搭",
+                            "以上做法都可以"
+                        ],
+                        answer: 0,
+                        explanation: "搭建结构时，基础稳固是关键。过山车需要稳定的支撑，从低处开始拼搭能确保底部牢固，再逐步向上延伸。"
+                    },
+                    {
+                        type: "fill",
+                        text: "为了让小球在'过山车'上运动得快、运动得远，小球的起点往往在过山车的______（选填'中间处'或'最高处'）。",
+                        answer: ["最高处"],
+                        explanation: "为了让小球在'过山车'上运动得快、运动得远，小球的起点往往在过山车的最高处。"
+                    }
+                ]
+            },
+            {
+                unit: "第三单元《物体的运动》",
+                title: "第八课《测试'过山车'》",
+                video: "https://basic.smartedu.cn/syncClassroom/classActivity?activityId=3f3ed94a-6add-ea9e-432c-33a153e6bc47&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "测试过山车模型时，我们应该要（ ）。",
+                        options: ["重复测试3次", "及时记录数据", "分工合作", "以上都是"],
+                        answer: 3,
+                        explanation: "测试过山车时，一般要至少测3次，分工合作，及时记录数据。"
+                    },
+                    {
+                        type: "single",
+                        text: "小军用小球测试过山车时，发现小球运动速度较慢，为了让小球在'过山车'上运动得更快，最合理的方法是（ ）。",
+                        options: [
+                            "增大轨道的坡度",
+                            "减小轨道的坡度",
+                            "增加轨道的弯曲程度",
+                            "增加轨道的长度"
+                        ],
+                        answer: 0,
+                        explanation: "要让小球速度快，可以通过增大轨道的坡度来让小球获得比较快的速度。"
+                    },
+                    {
+                        type: "single",
+                        text: "对完成的过山车模型进行评价时，不恰当的是（ ）。",
+                        options: [
+                            "轨道的连接要牢固",
+                            "轨道的坡度要有变化",
+                            "轨道的长度越长越好",
+                            "要有直线轨道和曲线轨道"
+                        ],
+                        answer: 2,
+                        explanation: "评价过山车模型时，轨道的长度并不是越长越好，过长的轨道可能会影响安全性和体验效果。"
+                    },
+                    {
+                        type: "fill",
+                        text: "过山车轨道的长度可以用______来测量。（选填'直尺'或'软尺'）",
+                        answer: ["软尺"],
+                        explanation: "过山车轨道的长度可以用软尺来测量。"
+                    }
+                ]
+            },
+            // 三年级下册 - 第二单元《动物的一生》共8课
+            {
+                unit: "第二单元《动物的一生》",
+                title: "第一课《不同种类的动物》",
+                video: "https://basic.smartedu.cn/syncClassroom/classActivity?activityId=935e7a52-75a9-b457-cfa1-9582ccfee9af&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "我们可以依据（ ）标准给动物分类。",
+                        options: ["①②", "①②③", "②③④", "①②④"],
+                        answer: 3,
+                        explanation: "运动方式、食性、有无脊椎骨都可以作为动物分类的标准，但'是否属于动物'不是分类标准。"
+                    },
+                    {
+                        type: "single",
+                        text: "小铭要观察哺乳动物的特征，他可以从（ ）方面进行观察。",
+                        options: [
+                            "外形特征",
+                            "繁殖方式",
+                            "呼吸方式",
+                            "以上均可"
+                        ],
+                        answer: 3,
+                        explanation: "外形、繁殖和呼吸方式都是可观察的动物特征。"
+                    },
+                    {
+                        type: "single",
+                        text: "小铭爷爷最近养了一种动物，小铭叫不出名字。他发现这种动物直接生出形态和母亲相似的宝宝、有四条腿、身上有毛。初步判断它属于（ ）。",
+                        options: ["鱼类", "昆虫", "哺乳动物", "无法判断"],
+                        answer: 2,
+                        explanation: "可以根据胎生、四条腿和毛的特征判断为哺乳动物。"
+                    },
+                    {
+                        type: "fill",
+                        text: "根据动物运动有无脊椎骨，可以将动物分为______动物和______动物。",
+                        answer: ["有脊椎", "无脊椎"],
+                        explanation: "根据有无脊椎骨，动物可以分为有脊椎动物和无脊椎动物。"
+                    }
+                ]
+            },
+            {
+                unit: "第二单元《动物的一生》",
+                title: "第二课《动物的繁殖》",
+                video: "https://basic.smartedu.cn/qualityCourse?courseId=430d038f-6a3a-1bef-0d34-0a702cf8ff93&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "想了解动物的生殖方式，我们可以使用的调查方法可以是（ ）。",
+                        options: ["①②④", "①②③", "②③④", "①③④"],
+                        answer: 3,
+                        explanation: "阅读科普书籍、观看动物科普视频、观察身边的小动物都是有效的调查方法。"
+                    },
+                    {
+                        type: "single",
+                        text: "小组里有一位同学想调查哪些动物和鸡的繁殖方式一样。下列做法不正确的是（ ）。",
+                        options: [
+                            "找和鸡走路方式一样的动物",
+                            "找和小鸡长得像的动物",
+                            "找从蛋里孵出来的动物",
+                            "找需要妈妈孵蛋才能出生的动物"
+                        ],
+                        answer: 0,
+                        explanation: "动物的繁殖方式和走路方式没有直接关系。"
+                    },
+                    {
+                        type: "single",
+                        text: "小明想寻找哪些动物属于胎生动物，他可以（ ）。",
+                        options: [
+                            "梳理出胎生动物特征，寻找符合特征的动物",
+                            "将有幼崽的动物都归为胎生动物",
+                            "查找网络的信息，把网络上查到的动物都归到胎生动物类",
+                            "小组讨论，根据组员的猜测确定哪些动物是胎生"
+                        ],
+                        answer: 0,
+                        explanation: "通过对比分析论证过的证据比武断、未经分析和猜测的答案更有可信度。"
+                    },
+                    {
+                        type: "fill",
+                        text: "下列动物中①鳄鱼②狮子③蜂鸟④山羊⑤蚂蚁⑥大熊猫；其中卵生动物的有______，是胎生动物的有______。",
+                        answer: ["①③⑤", "②④⑥"],
+                        explanation: "鳄鱼、蜂鸟、蚂蚁是卵生动物；狮子、山羊、大熊猫是胎生动物。"
+                    }
+                ]
+            },
+            {
+                unit: "第二单元《动物的一生》",
+                title: "第三课《迎接蚕宝宝的到来》",
+                video: "https://basic.smartedu.cn/qualityCourse?courseId=d9d4158c-7036-1b6e-6d4b-af21cb1f2b66&chapterId=d81e0c72-045e-3146-ba92-a334b3e3a6c6&teachingmaterialId=94729f3a-9296-40fa-ab97-05a4e01a6ee5&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "想要看到蚕宝宝的生长变化，我们可以（ ）。",
+                        options: [
+                            "不做任何准备，让蚕宝宝自己长大。",
+                            "蚕宝宝也是宠物，就用家里猫和狗的方法养蚕宝宝",
+                            "了解蚕宝宝的生活习性，制定观察计划",
+                            "将蚕宝宝留给家人，自己不需要养育和观察"
+                        ],
+                        answer: 2,
+                        explanation: "有计划的观察才能理解蚕宝宝的生长变化。"
+                    },
+                    {
+                        type: "single",
+                        text: "刚孵化出来的蚕宝宝很小，以下适宜采用的观察方法是（ ）。",
+                        options: [
+                            "用大的木棒拨动观察",
+                            "用毛笔、羽毛轻取轻放",
+                            "直接用手拿着看",
+                            "用锋利的物体拨动观察"
+                        ],
+                        answer: 1,
+                        explanation: "蚕宝宝身体脆弱，要轻拿轻放。"
+                    },
+                    {
+                        type: "single",
+                        text: "想要为蚕宝宝设计制作一个新家，我们要考虑的是（ ）。",
+                        options: [
+                            "新家中设置一个温暖的环境方便蚕宝宝孵化",
+                            "新家中为蚕宝宝准备水帮助蚕宝宝孵化",
+                            "新家中为蚕宝宝准备普通树叶作为蚕宝宝孵化后的食物",
+                            "新家中准备很强的灯光帮助孵化后蚕宝宝照明"
+                        ],
+                        answer: 0,
+                        explanation: "蚕宝宝需要温暖的环境孵化，不需要水、普通树叶和阳光。"
+                    },
+                    {
+                        type: "fill",
+                        text: "观察蚕卵时，我们从______、______、______这些形态特征进行观察。",
+                        answer: ["大小", "形状", "颜色"],
+                        explanation: "观察蚕卵时，我们从大小、形状、颜色这些形态特征进行观察。"
+                    }
+                ]
+            },
+            {
+                unit: "第二单元《动物的一生》",
+                title: "第四课《幼蚕在生长》",
+                video: "https://basic.smartedu.cn/syncClassroom/classActivity?activityId=51bcd34a-09a2-4c3f-9193-3ba9cf1be904&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "根据对蚕宝宝的观察，蚕长大的过程正确的是（ ）。",
+                        options: ["①②③④", "③②①④", "③②④①", "④①②③"],
+                        answer: 2,
+                        explanation: "蚕的生长过程是：卵 → 蚁蚕 → 二龄蚕 → 五龄蚕。"
+                    },
+                    {
+                        type: "single",
+                        text: "观察蚕宝宝长大后的身体结构，我们可以（ ）。",
+                        options: [
+                            "用坚硬的物体多次触碰蚕的身体，观察蚕的反应",
+                            "不借助工具，直接用手抓取蚕观察身体结构",
+                            "借助尺子测量蚕的身体大小",
+                            "蚕身体不动时，需要将蚕丢弃"
+                        ],
+                        answer: 2,
+                        explanation: "蚕宝宝长度增长可以通过尺子测量。"
+                    },
+                    {
+                        type: "single",
+                        text: "在观察蚕宝宝的过程中，哪个现象最能直接、科学地说明'蚕在生长'的是？（ ）。",
+                        options: [
+                            "蚕宝宝食量逐渐增加，每天吃更多桑叶",
+                            "蚕宝宝身体颜色和花纹随龄期发生变化",
+                            "蚕宝宝经历数次蜕皮，每次蜕皮后体长显著增加",
+                            "蚕宝宝爬行速度比之前更快"
+                        ],
+                        answer: 2,
+                        explanation: "蚕宝宝蜕皮是重要的成长现象。"
+                    },
+                    {
+                        type: "fill",
+                        text: "小黎在观察蚕宝宝时，发现蚕宝宝身体两侧有小黑点，它们主要作用是______；蚕生长到一定阶段会换下旧皮，会长出新皮的过程叫做______。",
+                        answer: ["呼吸", "蜕皮"],
+                        explanation: "蚕宝宝身体两侧的小黑点是气门，主要用于呼吸；换皮的过程叫做蜕皮。"
+                    }
+                ]
+            },
+            {
+                unit: "第二单元《动物的一生》",
+                title: "第五课《蚕变了新模样》",
+                video: "https://basic.smartedu.cn/syncClassroom/classActivity?activityId=7b43251e-5cd8-4c65-ae16-6b80cfacd6d9&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "对比蚕和蚕蛹，我们可以从（ ）进行比较。",
+                        options: [
+                            "身体形状和颜色",
+                            "是否有气门",
+                            "是否有体节",
+                            "吃桑叶的多少"
+                        ],
+                        answer: 3,
+                        explanation: "蚕蛹不再吃桑叶。"
+                    },
+                    {
+                        type: "single",
+                        text: "蚕开始结茧时，身体有什么明显变化（ ）。",
+                        options: [
+                            "身体变得更长，颜色变绿",
+                            "身体缩短变黄，不再吃桑叶",
+                            "身体变黑，爬得很快",
+                            "身体变白，开始脱皮"
+                        ],
+                        answer: 1,
+                        explanation: "蚕宝宝身体变黄不再吃桑叶是结茧的特征。"
+                    },
+                    {
+                        type: "single",
+                        text: "我们观察蚕结茧时，应该怎么做（ ）。",
+                        options: [
+                            "用手轻轻把蚕从茧里拉出来观察",
+                            "每天一次用放大镜看蚕是否开始吐丝，记录时间和变化",
+                            "给蚕喂很多桑叶，让它快点结茧",
+                            "把蚕放在阳光下，方便看清吐丝过程"
+                        ],
+                        answer: 1,
+                        explanation: "放大镜观察不影响蚕宝宝的正常生活。"
+                    },
+                    {
+                        type: "fill",
+                        text: "蚕蛹之所以会被茧包裹着，是因为茧能够起到______的作用。",
+                        answer: ["保护蛹"],
+                        explanation: "蚕蛹之所以会被茧包裹着，是因为茧能够起到保护蛹的作用。"
+                    }
+                ]
+            },
+            {
+                unit: "第二单元《动物的一生》",
+                title: "第六课《茧中钻出了蚕蛾》",
+                video: "https://basic.smartedu.cn/syncClassroom/classActivity?activityId=dc78ef2e-f0a9-4726-8df9-057758078336&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "观察蚕蛾身体结构时，我们应该（ ）。",
+                        options: [
+                            "用放大镜近距离观察，尽量不触碰蚕蛾身体",
+                            "用手捏住蚕蛾翅膀，放在眼前仔细观察",
+                            "把蚕蛾放在水里，看它会不会游泳",
+                            "等蚕蛾死后，才能拆开身体各部分观察"
+                        ],
+                        answer: 0,
+                        explanation: "观察不能影响蚕宝宝正常生存。"
+                    },
+                    {
+                        type: "single",
+                        text: "从幼虫到蚕蛹再到蚕蛾，蚕的身体模样发生了很大的变化，但仍存在（ ）的共同之处。",
+                        options: [
+                            "它们是完全不同的三种生物，没有共同点",
+                            "它们的大小和颜色都一样",
+                            "它们是同一种生命，都有头、胸、腹",
+                            "它们都会进食、眠、吐丝结茧"
+                        ],
+                        answer: 2,
+                        explanation: "蚕宝宝各个阶段都有昆虫的特征：有头胸腹。"
+                    },
+                    {
+                        type: "single",
+                        text: "我们在蚕蛾破茧时可能会看到（ ）。",
+                        options: [
+                            "蚕茧会自己裂开一道缝，蚕蛾直接跳出来",
+                            "先休息很长时间，然后瞬间破茧飞出",
+                            "在茧里不停转圈，把茧丝全部吃掉再出来",
+                            "蚕蛾用口器咬破蚕茧，慢慢钻出来"
+                        ],
+                        answer: 3,
+                        explanation: "蚕蛾需要用口器咬破蚕茧。"
+                    },
+                    {
+                        type: "fill",
+                        text: "蚕蛾属于昆虫，昆虫的典型特征是身体分为头、胸、______三部分，头部有一对触角，胸部有______对足。",
+                        answer: ["腹", "三"],
+                        explanation: "蚕蛾属于昆虫，昆虫的典型特征是身体分为头、胸、腹三部分，头部有一对触角，胸部有三对足。"
+                    }
+                ]
+            },
+            {
+                unit: "第二单元《动物的一生》",
+                title: "第七课《昆虫的一生》",
+                video: "https://basic.smartedu.cn/syncClassroom/classActivity?activityId=83f05370-c414-4b79-9288-f1d529689a18&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "想要了解更多昆虫的生命周期现象，下列哪种资料收集方式最全面、有效（ ）。",
+                        options: [
+                            "只仔细观察自己养的蚕，不做其他了解",
+                            "询问AI关于昆虫生命周期的问题，以AI的答案为准",
+                            "询问一位同学关于昆虫生命周期的问题，以同学说的答案为准",
+                            "查阅科学书籍、观看科普视频，并比较蜜蜂、蝴蝶等不同昆虫的生长过程"
+                        ],
+                        answer: 3,
+                        explanation: "多种方式收集资料、再比较分析会得到更全面的证据。"
+                    },
+                    {
+                        type: "single",
+                        text: "通过你的观察记录，下列（ ）排序能正确反映蚕生长发育经历的过程。",
+                        options: ["③ ② ④ ①", "② ① ③ ④", "③ ④ ② ①", "③ ① ④ ②"],
+                        answer: 0,
+                        explanation: "蚕的生长过程按照'卵 → 幼虫 → 蛹 → 成虫'的过程。"
+                    },
+                    {
+                        type: "single",
+                        text: "比较蚕和蜜蜂的生命周期，我们可以发现（ ）。",
+                        options: [
+                            "它们的生命周期完全相同",
+                            "它们都经历了'卵、幼虫、蛹、成虫'四个阶段",
+                            "蜜蜂是哺乳动物，所以和蚕没有可比性",
+                            "蚕会结茧，蜜蜂不结茧，所以它们的发育过程有不同"
+                        ],
+                        answer: 3,
+                        explanation: "蚕和蜜蜂的生长过程是不同的。"
+                    },
+                    {
+                        type: "fill",
+                        text: "小军发现蚕经历了蛹期，大自然中还有很多和蚕生长变化相似的昆虫，比如：______（选填'菜粉蝶'或'蜻蜓'）。",
+                        answer: ["菜粉蝶"],
+                        explanation: "菜粉蝶和蚕一样，都经历了完全变态发育过程（卵、幼虫、蛹、成虫）。"
+                    }
+                ]
+            },
+            {
+                unit: "第二单元《动物的一生》",
+                title: "第八课《动物的生命周期》",
+                video: "https://basic.smartedu.cn/syncClassroom/classActivity?activityId=7f353a87-7b01-45da-ba8d-71de5636b44a&classHourId=lesson_1",
+                questions: [
+                    {
+                        type: "single",
+                        text: "比较狗（胎生）和鸡（卵生）的生命周期，下面说法正确的是（ ）。",
+                        options: [
+                            "狗和鸡的生命起点相同，都是从卵开始",
+                            "狗和鸡生命都会经历生长、繁殖、衰老的过程",
+                            "狗的生命周期比鸡长得多，所以它们完全没有相同点",
+                            "鸡需要孵蛋，狗不需要母亲孵化，所以鸡更爱护孩子"
+                        ],
+                        answer: 1,
+                        explanation: "动物生命生长、繁殖、衰老的过程是共同的。"
+                    },
+                    {
+                        type: "single",
+                        text: "如果想了解鸡和猫在繁殖后代时有什么区别，最好的资料收集方法是（ ）。",
+                        options: [
+                            "只观察鸡和猫的外形",
+                            "认为它们都是动物，繁殖方式应该完全一样",
+                            "询问不同同学的意见，选择最多人赞同的说法",
+                            "查阅科学书或观看科普视频，了解它们的繁殖过程，并做记录"
+                        ],
+                        answer: 3,
+                        explanation: "多种方式收集资料、做好观察记录是更好的收集资料方法。"
+                    },
+                    {
+                        type: "single",
+                        text: "关于'胎生'繁殖方式的特点，下列描述正确的是（ ）。",
+                        options: [
+                            "母体直接产下与亲代形态相似的幼崽",
+                            "母体先产下卵，再由父亲孵化出幼崽",
+                            "母体产卵后就不管了，幼崽自己独立生活",
+                            "只在水中生活的动物才是胎生"
+                        ],
+                        answer: 0,
+                        explanation: "胎生动物幼崽和母体非常相似。"
+                    },
+                    {
+                        type: "fill",
+                        text: "为了生存和繁殖后代，动物的行为随着环境的变化而变化。比如冬季来临，大雁南飞、______、______等。",
+                        answer: ["蛇冬眠", "松鼠存粮过冬"],
+                        explanation: "为了生存和繁殖后代，动物的行为随着环境的变化而变化。比如冬季来临，大雁南飞、蛇冬眠、松鼠存粮过冬等。"
+                    }
+                ]
+            }
+        ];
+        
+        // 全局变量
+        let currentUser = null;
+        let currentLessonIndex = 0;
+        let userProgress = {};
+        let allUsers = {};
+        
+        // DOM元素
+        const loginPage = document.getElementById('loginPage');
+        const mainContent = document.getElementById('mainContent');
+        const loginBtn = document.getElementById('loginBtn');
+        const classNameInput = document.getElementById('className');
+        const studentNameInput = document.getElementById('studentName');
+        const studentIdInput = document.getElementById('studentId');
+        const displayName = document.getElementById('displayName');
+        const displayClass = document.getElementById('displayClass');
+        const displayId = document.getElementById('displayId');
+        const progressInfo = document.getElementById('progressInfo');
+        const progressText = document.getElementById('progressText');
+        const unitList = document.getElementById('unitList');
+        const lessonContent = document.getElementById('lessonContent');
+        const directoryContainer = document.getElementById('directoryContainer');
+        const lessonTitle = document.getElementById('lessonTitle');
+        const videoLink = document.getElementById('videoLink');
+        const questionsContainer = document.getElementById('questionsContainer');
+        const submitAnswersBtn = document.getElementById('submitAnswersBtn');
+        const prevLessonBtn = document.getElementById('prevLessonBtn');
+        const nextLessonBtn = document.getElementById('nextLessonBtn');
+        const backToDirectoryBtn = document.getElementById('backToDirectoryBtn');
+        const teacherEntry = document.getElementById('teacherEntry');
+        const passwordModal = document.getElementById('passwordModal');
+        const teacherPassword = document.getElementById('teacherPassword');
+        const submitPassword = document.getElementById('submitPassword');
+        const cancelPassword = document.getElementById('cancelPassword');
+        const passwordError = document.getElementById('passwordError');
+        const teacherContainer = document.getElementById('teacherContainer');
+        const backToMainBtn = document.getElementById('backToMainBtn');
+        const studentsTableBody = document.getElementById('studentsTableBody');
+        
+        // 页面加载时初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 从本地存储加载用户数据和进度
+            const savedUser = localStorage.getItem('scienceCurrentUser');
+            const savedProgress = localStorage.getItem('scienceUserProgress');
+            const savedAllUsers = localStorage.getItem('scienceAllUsers');
+            
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                // 自动登录
+                showMainContent();
+                loadUserProgress();
+                generateDirectory();
+                // 默认显示目录
+                showDirectory();
+                // 更新进度显示
+                updateProgressDisplay();
+            }
+            
+            if (savedProgress) {
+                userProgress = JSON.parse(savedProgress);
+            }
+            
+            if (savedAllUsers) {
+                allUsers = JSON.parse(savedAllUsers);
+            }
+            
+            // 设置事件监听器
+            setupEventListeners();
+        });
+        
+        // 设置事件监听器
+        function setupEventListeners() {
+            // 登录按钮
+            loginBtn.addEventListener('click', handleLogin);
+            
+            // 提交答案按钮
+            submitAnswersBtn.addEventListener('click', submitAnswers);
+            
+            // 上一课按钮
+            prevLessonBtn.addEventListener('click', goToPrevLesson);
+            
+            // 下一课按钮
+            nextLessonBtn.addEventListener('click', goToNextLesson);
+            
+            // 返回目录按钮
+            backToDirectoryBtn.addEventListener('click', showDirectory);
+            
+            // 教师入口
+            teacherEntry.addEventListener('click', showPasswordModal);
+            
+            // 密码提交
+            submitPassword.addEventListener('click', checkPassword);
+            
+            // 密码取消
+            cancelPassword.addEventListener('click', hidePasswordModal);
+            
+            // 返回学习页面
+            backToMainBtn.addEventListener('click', backToMain);
+        }
+        
+        // 处理登录
+        function handleLogin() {
+            const className = classNameInput.value.trim();
+            const studentName = studentNameInput.value.trim();
+            const studentId = studentIdInput.value.trim();
+            
+            if (!className || !studentName || !studentId) {
+                alert('请填写完整的班级、姓名和学号信息');
+                return;
+            }
+            
+            // 创建用户对象
+            currentUser = {
+                className: className,
+                studentName: studentName,
+                studentId: studentId,
+                lastLesson: 0,
+                loginTime: new Date().toISOString()
+            };
+            
+            // 保存到本地存储
+            localStorage.setItem('scienceCurrentUser', JSON.stringify(currentUser));
+            
+            // 保存到所有用户数据中
+            const userKey = `${className}_${studentName}_${studentId}`;
+            if (!allUsers[userKey]) {
+                allUsers[userKey] = {
+                    className: className,
+                    studentName: studentName,
+                    studentId: studentId,
+                    progress: 0,
+                    lastLogin: new Date().toISOString()
+                };
+                localStorage.setItem('scienceAllUsers', JSON.stringify(allUsers));
+            }
+            
+            // 显示主内容
+            showMainContent();
+            
+            // 加载用户进度
+            loadUserProgress();
+            
+            // 生成目录
+            generateDirectory();
+            
+            // 默认显示目录
+            showDirectory();
+            
+            // 更新进度显示
+            updateProgressDisplay();
+        }
+        
+        // 显示主内容
+        function showMainContent() {
+            loginPage.style.display = 'none';
+            mainContent.style.display = 'block';
+            
+            // 显示用户信息
+            displayName.textContent = currentUser.studentName;
+            displayClass.textContent = currentUser.className;
+            displayId.textContent = currentUser.studentId;
+        }
+        
+        // 显示目录
+        function showDirectory() {
+            directoryContainer.style.display = 'block';
+            lessonContent.style.display = 'none';
+        }
+        
+        // 显示学习区域
+        function showLessonContent() {
+            directoryContainer.style.display = 'none';
+            lessonContent.style.display = 'block';
+        }
+        
+        // 更新进度显示
+        function updateProgressDisplay() {
+            if (!currentUser) return;
+            
+            const userKey = `${currentUser.className}_${currentUser.studentName}_${currentUser.studentId}`;
+            const completedCount = userProgress[userKey] ? userProgress[userKey].completedLessons.length : 0;
+            const totalCount = lessons.length;
+            
+            progressText.textContent = `${completedCount}/${totalCount}`;
+        }
+        
+        // 加载用户进度
+        function loadUserProgress() {
+            const userKey = `${currentUser.className}_${currentUser.studentName}_${currentUser.studentId}`;
+            if (userProgress[userKey]) {
+                currentUser.lastLesson = userProgress[userKey].lastLesson || 0;
+            } else {
+                // 初始化进度
+                userProgress[userKey] = {
+                    completedLessons: [],
+                    lastLesson: 0
+                };
+                saveUserProgress();
+            }
+        }
+        
+        // 保存用户进度
+        function saveUserProgress() {
+            const userKey = `${currentUser.className}_${currentUser.studentName}_${currentUser.studentId}`;
+            localStorage.setItem('scienceUserProgress', JSON.stringify(userProgress));
+            
+            // 更新所有用户数据中的进度
+            if (allUsers[userKey]) {
+                allUsers[userKey].progress = Math.floor((userProgress[userKey].completedLessons.length / lessons.length) * 100);
+                allUsers[userKey].lastLogin = new Date().toISOString();
+                localStorage.setItem('scienceAllUsers', JSON.stringify(allUsers));
+            }
+            
+            // 更新进度显示
+            updateProgressDisplay();
+        }
+        
+        // 生成目录
+        function generateDirectory() {
+            unitList.innerHTML = '';
+            
+            // 按单元分组课程
+            const units = {};
+            lessons.forEach((lesson, index) => {
+                if (!units[lesson.unit]) {
+                    units[lesson.unit] = [];
+                }
+                units[lesson.unit].push({...lesson, index});
+            });
+            
+            // 生成单元和课程列表
+            Object.keys(units).forEach((unitName, unitIndex) => {
+                const unitDiv = document.createElement('div');
+                unitDiv.className = 'unit';
+                if (unitIndex === 0) {
+                    unitDiv.classList.add('expanded');
+                }
+                
+                const unitHeader = document.createElement('div');
+                unitHeader.className = 'unit-header';
+                unitHeader.innerHTML = `
+                    <span>${unitName}</span>
+                    <i class="fas fa-chevron-down"></i>
+                `;
+                
+                const lessonList = document.createElement('div');
+                lessonList.className = 'lesson-list';
+                
+                units[unitName].forEach(lesson => {
+                    const userKey = `${currentUser.className}_${currentUser.studentName}_${currentUser.studentId}`;
+                    const isCompleted = userProgress[userKey] && userProgress[userKey].completedLessons.includes(lesson.index);
+                    const isCurrent = lesson.index === currentLessonIndex;
+                    
+                    const lessonItem = document.createElement('div');
+                    lessonItem.className = 'lesson-item';
+                    if (isCurrent) lessonItem.classList.add('active');
+                    lessonItem.dataset.index = lesson.index;
+                    
+                    lessonItem.innerHTML = `
+                        <span>${lesson.title}</span>
+                        <div class="lesson-status ${isCompleted ? 'completed' : (isCurrent ? 'current' : '')}">
+                            ${isCompleted ? '✓' : (isCurrent ? '●' : '○')}
+                        </div>
+                    `;
+                    
+                    lessonItem.addEventListener('click', () => {
+                        loadLesson(lesson.index);
+                        // 更新目录中的活动状态
+                        document.querySelectorAll('.lesson-item').forEach(item => {
+                            item.classList.remove('active');
+                        });
+                        lessonItem.classList.add('active');
+                    });
+                    
+                    lessonList.appendChild(lessonItem);
+                });
+                
+                unitHeader.addEventListener('click', () => {
+                    unitDiv.classList.toggle('expanded');
+                    unitHeader.classList.toggle('collapsed');
+                });
+                
+                unitDiv.appendChild(unitHeader);
+                unitDiv.appendChild(lessonList);
+                unitList.appendChild(unitDiv);
+            });
+        }
+        
+        // 加载课程
+        function loadLesson(index) {
+            if (index < 0 || index >= lessons.length) return;
+            
+            currentLessonIndex = index;
+            const lesson = lessons[index];
+            
+            // 更新课程标题和视频链接
+            lessonTitle.textContent = lesson.title;
+            videoLink.href = lesson.video;
+            
+            // 更新用户当前课程进度
+            const userKey = `${currentUser.className}_${currentUser.studentName}_${currentUser.studentId}`;
+            userProgress[userKey].lastLesson = index;
+            saveUserProgress();
+            
+            // 生成题目
+            generateQuestions(lesson.questions);
+            
+            // 显示学习区域，隐藏目录
+            showLessonContent();
+            
+            // 更新按钮状态
+            prevLessonBtn.style.display = index > 0 ? 'inline-block' : 'none';
+            nextLessonBtn.style.display = 'none';
+            submitAnswersBtn.style.display = 'inline-block';
+            
+            // 更新目录中的状态
+            generateDirectory();
+        }
+        
+        // 生成题目
+        function generateQuestions(questions) {
+            questionsContainer.innerHTML = '';
+            
+            questions.forEach((question, qIndex) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.dataset.index = qIndex;
+                
+                let optionsHTML = '';
+                
+                if (question.type === 'single') {
+                    optionsHTML = `<ul class="options">`;
+                    question.options.forEach((option, oIndex) => {
+                        optionsHTML += `
+                            <li class="option">
+                                <input type="radio" id="q${qIndex}_o${oIndex}" name="q${qIndex}" value="${oIndex}">
+                                <label for="q${qIndex}_o${oIndex}">${option}</label>
+                            </li>
+                        `;
+                    });
+                    optionsHTML += `</ul>`;
+                } else if (question.type === 'fill') {
+                    optionsHTML = `
+                        <div class="fill-blank">
+                            <input type="text" id="q${qIndex}_fill" placeholder="请输入答案（选做）">
+                        </div>
+                    `;
+                }
+                
+                questionDiv.innerHTML = `
+                    <div class="question-header">
+                        <div class="question-type">${question.type === 'single' ? '单选题' : '填空题（选做）'}</div>
+                    </div>
+                    <div class="question-text">${question.text}</div>
+                    ${optionsHTML}
+                    <div class="answer-explanation">
+                        <h4>正确答案和解释：</h4>
+                        <p>${question.explanation}</p>
+                    </div>
+                `;
+                
+                questionsContainer.appendChild(questionDiv);
+            });
+            
+            // 为单选题添加事件监听
+            document.querySelectorAll('.option input[type="radio"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const option = this.closest('.option');
+                    // 移除同一问题其他选项的选中状态
+                    const questionDiv = option.closest('.question');
+                    questionDiv.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    // 添加当前选项的选中状态
+                    option.classList.add('selected');
+                });
+            });
+        }
+        
+        // 提交答案
+        function submitAnswers() {
+            const lesson = lessons[currentLessonIndex];
+            const questions = lesson.questions;
+            let allSingleCorrect = true;
+            
+            questions.forEach((question, qIndex) => {
+                const questionDiv = document.querySelector(`.question[data-index="${qIndex}"]`);
+                const answerExplanation = questionDiv.querySelector('.answer-explanation');
+                
+                if (question.type === 'single') {
+                    const selectedOption = questionDiv.querySelector('input[type="radio"]:checked');
+                    
+                    if (!selectedOption) {
+                        allSingleCorrect = false;
+                        questionDiv.classList.remove('correct', 'incorrect');
+                        answerExplanation.classList.remove('show');
+                        return;
+                    }
+                    
+                    const selectedIndex = parseInt(selectedOption.value);
+                    const isCorrect = selectedIndex === question.answer;
+                    
+                    // 标记正确/错误
+                    questionDiv.classList.add(isCorrect ? 'correct' : 'incorrect');
+                    answerExplanation.classList.add('show');
+                    
+                    // 高亮显示正确选项和错误选项
+                    const options = questionDiv.querySelectorAll('.option');
+                    options.forEach((option, oIndex) => {
+                        option.classList.remove('correct-option', 'incorrect-option');
+                        if (oIndex === question.answer) {
+                            option.classList.add('correct-option');
+                        } else if (oIndex === selectedIndex && !isCorrect) {
+                            option.classList.add('incorrect-option');
+                        }
+                    });
+                    
+                    if (!isCorrect) {
+                        allSingleCorrect = false;
+                    }
+                } else if (question.type === 'fill') {
+                    // 填空题选做，无论是否填写都显示答案和解释
+                    answerExplanation.classList.add('show');
+                    
+                    const fillInput = questionDiv.querySelector('input[type="text"]');
+                    if (fillInput.value.trim()) {
+                        // 简单检查答案，只要意思相近就算正确
+                        const userAnswer = fillInput.value.trim().toLowerCase();
+                        const correctAnswers = question.answer.map(ans => ans.toLowerCase());
+                        const isCorrect = correctAnswers.some(correctAnswer => 
+                            userAnswer.includes(correctAnswer) || correctAnswer.includes(userAnswer)
+                        );
+                        
+                        questionDiv.classList.add(isCorrect ? 'correct' : 'incorrect');
+                    } else {
+                        // 填空题未填写，也显示解释，但不标记正确/错误
+                        questionDiv.classList.remove('correct', 'incorrect');
+                    }
+                }
+            });
+            
+            // 如果所有单选题都正确，则通过
+            if (allSingleCorrect) {
+                // 标记为已完成
+                const userKey = `${currentUser.className}_${currentUser.studentName}_${currentUser.studentId}`;
+                if (!userProgress[userKey].completedLessons.includes(currentLessonIndex)) {
+                    userProgress[userKey].completedLessons.push(currentLessonIndex);
+                    saveUserProgress();
+                }
+                
+                // 显示下一课按钮
+                submitAnswersBtn.style.display = 'none';
+                nextLessonBtn.style.display = 'inline-block';
+                
+                // 检查是否完成了所有课程
+                checkIfAllLessonsCompleted();
+                
+                // 如果是动物的一生单元，特殊处理
+                if (lesson.unit === "第二单元《动物的一生》") {
+                    // 动物的一生单元直接进入下一课
+                    setTimeout(() => {
+                        goToNextLesson();
+                    }, 1500);
+                }
+            } else {
+                // 显示提示信息
+                alert('有些题目答错了，请查看正确答案和解释，然后重新答题。');
+            }
+        }
+        
+        // 检查是否完成了所有课程
+        function checkIfAllLessonsCompleted() {
+            if (!currentUser) return false;
+            
+            const userKey = `${currentUser.className}_${currentUser.studentName}_${currentUser.studentId}`;
+            const completedCount = userProgress[userKey] ? userProgress[userKey].completedLessons.length : 0;
+            const totalCount = lessons.length;
+            
+            // 如果完成了所有课程
+            if (completedCount === totalCount) {
+                // 修改下一课按钮的文本
+                nextLessonBtn.textContent = "完成学习";
+                // 显示完成所有课程的提示
+                setTimeout(() => {
+                    alert('恭喜你！已经完成了所有课程的学习！');
+                }, 500);
+                return true;
+            }
+            
+            return false;
+        }
+        
+        // 前往上一课
+        function goToPrevLesson() {
+            if (currentLessonIndex > 0) {
+                loadLesson(currentLessonIndex - 1);
+            }
+        }
+        
+        // 前往下一课
+        function goToNextLesson() {
+            // 检查是否完成了所有课程
+            if (checkIfAllLessonsCompleted()) {
+                // 如果完成了所有课程，显示目录
+                showDirectory();
+                return;
+            }
+            
+            // 正常进入下一课
+            if (currentLessonIndex < lessons.length - 1) {
+                loadLesson(currentLessonIndex + 1);
+            } else {
+                // 如果是最后一课，但还没完成所有课程，检查是否已经完成了所有课程
+                if (!checkIfAllLessonsCompleted()) {
+                    // 如果还没完成所有课程，不显示完成提示
+                    return;
+                }
+            }
+        }
+        
+        // 显示密码输入模态框
+        function showPasswordModal() {
+            passwordModal.style.display = 'flex';
+        }
+        
+        // 隐藏密码输入模态框
+        function hidePasswordModal() {
+            passwordModal.style.display = 'none';
+            teacherPassword.value = '';
+            passwordError.style.display = 'none';
+        }
+        
+        // 检查密码
+        function checkPassword() {
+            const password = teacherPassword.value.trim();
+            
+            if (password === '132860') {
+                // 密码正确，显示教师界面
+                hidePasswordModal();
+                showTeacherView();
+            } else {
+                // 密码错误
+                passwordError.style.display = 'block';
+                teacherPassword.value = '';
+            }
+        }
+        
+        // 显示教师查看界面
+        function showTeacherView() {
+            directoryContainer.style.display = 'none';
+            lessonContent.style.display = 'none';
+            teacherContainer.style.display = 'block';
+            
+            // 生成学生数据表格
+            generateStudentsTable();
+        }
+        
+        // 生成学生数据表格
+        function generateStudentsTable() {
+            studentsTableBody.innerHTML = '';
+            
+            // 从本地存储加载所有用户
+            const savedAllUsers = localStorage.getItem('scienceAllUsers');
+            const savedUserProgress = localStorage.getItem('scienceUserProgress');
+            
+            if (!savedAllUsers || !savedUserProgress) {
+                studentsTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 40px;">
+                            暂无学生数据
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            const allUsers = JSON.parse(savedAllUsers);
+            const userProgress = JSON.parse(savedUserProgress);
+            
+            Object.values(allUsers).forEach(user => {
+                const userKey = `${user.className}_${user.studentName}_${user.studentId}`;
+                const progress = user.progress || 0;
+                const lastLogin = new Date(user.lastLogin).toLocaleString();
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${user.studentName}</td>
+                    <td>${user.className}</td>
+                    <td>${user.studentId}</td>
+                    <td>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: ${progress}%"></div>
+                        </div>
+                        <span style="font-size: 12px; color: #666;">${progress}%</span>
+                    </td>
+                    <td>${lastLogin}</td>
+                `;
+                
+                studentsTableBody.appendChild(row);
+            });
+        }
+        
+        // 返回学习页面
+        function backToMain() {
+            teacherContainer.style.display = 'none';
+            showDirectory();
+        }
+    </script>
+</body>
+</html>
